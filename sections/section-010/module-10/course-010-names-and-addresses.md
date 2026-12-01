@@ -51,7 +51,7 @@ On Ubuntu 24.04, that DNS server is a local service, `systemd-resolved`, on the 
 > Fedora also uses `systemd-resolved` by default. RHEL 9 does not: NetworkManager writes the address of the DNS server straight into `/etc/resolv.conf`.
 
 > [!TIP]
-> **Why this matters for cloud native:** in Kubernetes, a program reaches another application by its Service name, such as `web.default.svc.cluster.local`. Cluster DNS turns that name into the Service IP address. When a Pod cannot reach a Service, a failed name lookup is one of the first things to check.
+> **Why this matters for Cloud Native:** in Kubernetes, a program reaches another application by its Service name, such as `web.default.svc.cluster.local`. Cluster DNS turns that name into the Service IP address. When a Pod cannot reach a Service, a failed name lookup is one of the first things to check.
 
 You now know that a host turns names into IP addresses through a resolver, that DNS stores the records on many servers, and that a domain name is read from right to left. The next question is how DNS splits the names of the whole internet across those servers.
 

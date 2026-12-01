@@ -114,7 +114,7 @@ Now `resolvectl dns | head -n 1` prints `Global: 10.53.0.53`, and `getent hosts 
 A restart also empties the cache. Without a restart, `sudo resolvectl flush-caches` empties the cache of `systemd-resolved`, which helps after a record changed on the server.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes Pod gets its own `/etc/resolv.conf`, with the cluster DNS Service as `nameserver`, a `search` line with names such as `default.svc.cluster.local`, and `options ndots:5`. When a Pod cannot resolve a name, read that file inside the Pod first.
+> **Why this matters for Cloud Native:** a Kubernetes Pod gets its own `/etc/resolv.conf`, with the cluster DNS Service as `nameserver`, a `search` line with names such as `default.svc.cluster.local`, and `options ndots:5`. When a Pod cannot resolve a name, read that file inside the Pod first.
 
 You now know that programs on Ubuntu ask the stub `127.0.0.53`, that `systemd-resolved` picks the real DNS server from its settings and drop-in files, and how to read, change and check those settings with `resolvectl`.
 

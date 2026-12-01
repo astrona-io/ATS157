@@ -124,7 +124,7 @@ sudo rm /etc/hosts.bak
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes writes `/etc/hosts` in every container, and you can add lines to it with `hostAliases` in the Pod spec. A forgotten host alias overrides cluster DNS in the same way as an old line on a host.
+> **Why this matters for Cloud Native:** Kubernetes writes `/etc/hosts` in every container, and you can add lines to it with `hostAliases` in the Pod spec. A forgotten host alias overrides cluster DNS in the same way as an old line on a host.
 
 You now know that Linux reads `/etc/hosts` before it asks DNS, how to add a name there, and how to compare `getent` with `dig @<server>` to find a line that is out of date.
 

@@ -75,7 +75,7 @@ starfleet.lab.		300	IN	NS	ns1.starfleet.lab.
 Now the answer section holds the record, and the flags include `aa`: this server is authoritative for the zone. The walk is over. A recursive resolver does exactly these three steps, and then caches each referral and the answer for their TTL.
 
 > [!TIP]
-> **Why this matters for cloud native:** tools such as ExternalDNS create records for Kubernetes Services in a cloud DNS zone. If the parent zone delegates to the wrong name servers, the records exist but nobody finds them. Asking the parent with `dig +norecurse @<parent server>` shows where it points.
+> **Why this matters for Cloud Native:** tools such as ExternalDNS create records for Kubernetes Services in a cloud DNS zone. If the parent zone delegates to the wrong name servers, the records exist but nobody finds them. Asking the parent with `dig +norecurse @<parent server>` shows where it points.
 
 You now know how to read a referral, why glue records exist, and how to walk the hierarchy by hand with `dig @<server>` and `+norecurse` until a server answers with the `aa` flag.
 

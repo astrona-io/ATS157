@@ -60,7 +60,7 @@ relay.starfleet.lab.	300	IN	A	192.168.157.30
 The DNS server holds the zone itself, so it always answers with the full TTL of 300 seconds. None of these commands changes anything.
 
 > [!TIP]
-> **Why this matters for cloud native:** caches explain many "it still goes to the old address" problems. After you move a Service or change a record, clients keep the old answer until its TTL runs out. Short TTLs make changes appear sooner; long TTLs reduce the load on the DNS servers.
+> **Why this matters for Cloud Native:** caches explain many "it still goes to the old address" problems. After you move a Service or change a record, clients keep the old answer until its TTL runs out. Short TTLs make changes appear sooner; long TTLs reduce the load on the DNS servers.
 
 You now know how a recursive resolver follows referrals from the root to the authoritative server, and how the TTL lets resolvers cache an answer for a set time. With these ideas, a DNS answer is no longer a mystery: it is one record, from one zone, that someone may have cached.
 

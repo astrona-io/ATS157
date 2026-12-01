@@ -63,7 +63,7 @@ A parent zone does not store the records of its children. Instead, it stores NS 
 Delegation is why DNS scales. The owners of `starfleet.lab` can add a host at any time on their own server, and nobody at the root or at `lab.` needs to change anything.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes cluster runs its own DNS server (usually CoreDNS, the same server as on your playground). It is authoritative for the zone `cluster.local`, where every Service gets a name.
+> **Why this matters for Cloud Native:** a Kubernetes cluster runs its own DNS server (usually CoreDNS, the same server as on your playground). It is authoritative for the zone `cluster.local`, where every Service gets a name.
 
 You now know that DNS names form a tree, that each zone has authoritative servers named in NS records, and that a parent zone delegates each child zone to its own servers. The next page follows one query through this tree.
 

@@ -92,7 +92,7 @@ starfleet.lab.		300	IN	SOA	ns1.starfleet.lab. hostmaster.starfleet.lab. 20261201
 The fields are, in order: the main name server; the email address of the administrator, with the first dot standing for `@` (`hostmaster@starfleet.lab`); the serial number, which goes up with every change to the zone; three timers for secondary servers (refresh, retry and expire, in seconds); and the time that resolvers may cache a "no such name" answer (300 seconds).
 
 > [!TIP]
-> **Why this matters for cloud native:** an ingress or a load balancer in the cloud usually gets a long generated host name. Teams point their own name, such as `www`, at it with a CNAME record. When the ingress moves, only the CNAME target changes.
+> **Why this matters for Cloud Native:** an ingress or a load balancer in the cloud usually gets a long generated host name. Teams point their own name, such as `www`, at it with a CNAME record. When the ingress moves, only the CNAME target changes.
 
 You can now read the common record types of a zone. A and AAAA hold addresses; CNAME, MX and NS hold names, which you resolve in a second step; TXT holds text; and SOA holds the settings of the zone.
 

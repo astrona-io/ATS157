@@ -104,7 +104,7 @@ starfleet.lab.		300	IN	SOA	ns1.starfleet.lab. hostmaster.starfleet.lab. 20261201
 A different case is `NOERROR` with `ANSWER: 0`: the name exists, but it has no record of the type you asked for. For example, `scout.starfleet.lab` has an A record but no AAAA record.
 
 > [!TIP]
-> **Why this matters for cloud native:** `NXDOMAIN` for a Kubernetes Service name usually means a typing mistake in the name or the namespace, or a Service that does not exist. A timeout instead of an answer points to the DNS server or the network.
+> **Why this matters for Cloud Native:** `NXDOMAIN` for a Kubernetes Service name usually means a typing mistake in the name or the namespace, or a Service that does not exist. A timeout instead of an answer points to the DNS server or the network.
 
 You now read a full `dig` answer: the status and flags in the header, the question, the records in the answer, the authority section and the server in the footer. You also know how to ask for one record type, and how to tell a missing name from a missing record.
 

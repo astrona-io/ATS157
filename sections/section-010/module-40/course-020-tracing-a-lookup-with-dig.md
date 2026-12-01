@@ -75,7 +75,7 @@ starfleet.lab.		300	IN	NS	ns1.starfleet.lab.
 On a host with internet access, `dig +trace www.example.com` without `@` starts at the real root servers and walks down through `com.` to the servers of the domain. On your playground, that command would ask the real root servers for a `.lab` name, which they do not know. That is why every trace here starts with `@10.53.0.53`.
 
 > [!TIP]
-> **Why this matters for cloud native:** when a new domain for a cluster ingress does not resolve, `dig +trace` shows whether the registry delegates the domain to the cloud DNS zone you configured, or to old name servers.
+> **Why this matters for Cloud Native:** when a new domain for a cluster ingress does not resolve, `dig +trace` shows whether the registry delegates the domain to the cloud DNS zone you configured, or to old name servers.
 
 You now know how to trace a lookup with `dig +trace`, how to read the server behind each block, and how to find the step where a lookup ends.
 
