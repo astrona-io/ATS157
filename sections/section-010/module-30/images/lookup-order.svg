@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="title desc">
+  <title id="title">The order of a name lookup on Ubuntu</title>
+  <desc id="desc">A program asks the stub resolver. The stub resolver reads the hosts line of /etc/nsswitch.conf: first it looks in the file /etc/hosts, then it sends a DNS query to systemd-resolved on 127.0.0.53, which forwards names under lab to the lab DNS server 10.53.0.53. The first source with an answer wins.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="140" width="150" height="60" rx="8"/>
+  <text class="strong" x="95.0" y="164.0" text-anchor="middle">program</text>
+  <text class="code" x="95.0" y="186.0" text-anchor="middle">getent, curl</text>
+  <path class="line" d="M172 170 L238 170" marker-end="url(#arrow)"/>
+  <rect class="ask" x="240" y="120" width="170" height="100" rx="8"/>
+  <text class="strong" x="325.0" y="153.0" text-anchor="middle">stub resolver</text>
+  <text class="" x="325.0" y="175.0" text-anchor="middle">reads</text>
+  <text class="code" x="325.0" y="197.0" text-anchor="middle">/etc/nsswitch.conf</text>
+  <path class="line" d="M412 145 L498 70" marker-end="url(#arrow)"/>
+  <text class="label" x="420" y="92" text-anchor="start">1 files</text>
+  <rect class="link" x="500" y="30" width="320" height="70" rx="8"/>
+  <text class="code strong" x="660.0" y="59.0" text-anchor="middle">/etc/hosts</text>
+  <text class="code" x="660.0" y="81.0" text-anchor="middle">192.168.157.40 console.starfleet.lab</text>
+  <path class="line" d="M412 195 L498 260" marker-end="url(#arrow)"/>
+  <text class="label" x="420" y="250" text-anchor="start">2 dns</text>
+  <rect class="ok" x="500" y="220" width="320" height="70" rx="8"/>
+  <text class="code strong" x="660.0" y="249.0" text-anchor="middle">systemd-resolved 127.0.0.53</text>
+  <text class="code" x="660.0" y="271.0" text-anchor="middle">DNS=10.53.0.53  Domains=~lab</text>
+  <path class="line" d="M660 292 L660 322" marker-end="url(#arrow)"/>
+  <rect class="box" x="540" y="324" width="240" height="46" rx="8"/>
+  <text class="code" x="660.0" y="352.0" text-anchor="middle">lab DNS server 10.53.0.53</text>
+  <text class="label" x="20" y="390" text-anchor="start">hosts: files dns. The first source with an answer wins; dig skips the first step.</text>
+</svg>

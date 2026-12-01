@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats157-010-02
+course_id: ATS157
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: DNS Record Types
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats157-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the status of a dig answer.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: '`dig ghost.starfleet.lab` prints `status: NXDOMAIN` and `ANSWER: 0`. What does this mean?'
+  options:
+  - id: a
+    text: The name does not exist in the zone.
+    explanation: Correct. NXDOMAIN means non-existent domain.
+  - id: b
+    text: The name exists but has no A record.
+    explanation: 'That case shows `NOERROR` with `ANSWER: 0`.'
+  - id: c
+    text: The DNS server did not answer.
+    explanation: A server that does not answer gives a timeout, not a status.
+  - id: d
+    text: The answer came from a cache.
+    explanation: The status says nothing about a cache.
+  correct_option: a
+  explanation: '`NXDOMAIN` means the name does not exist; read the status whenever an answer is empty.'
+- id: ats157-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the flags of a dig answer.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: An answer has the flags `qr aa rd`. What does `aa` show?
+  options:
+  - id: a
+    text: The server does recursive lookups.
+    explanation: That is the `ra` flag.
+  - id: b
+    text: The server is authoritative for the zone; the answer did not come from a cache.
+    explanation: Correct. `aa` means authoritative answer.
+  - id: c
+    text: The answer has an IPv6 address.
+    explanation: Flags do not describe the record type.
+  - id: d
+    text: '`dig` asked for recursion.'
+    explanation: That is the `rd` flag.
+  correct_option: b
+  explanation: '`aa` marks an authoritative answer; `ra` marks a server that does recursive lookups.'
+- id: ats157-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ask for a record type with dig.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: Which command prints only the IPv6 address of `bridge.starfleet.lab`?
+  options:
+  - id: a
+    text: '`dig +short bridge.starfleet.lab`'
+    explanation: Without a type, `dig` asks for an A record, the IPv4 address.
+  - id: b
+    text: '`dig +short bridge.starfleet.lab IPv6`'
+    explanation: '`IPv6` is not a record type.'
+  - id: c
+    text: '`dig +short bridge.starfleet.lab AAAA`'
+    explanation: Correct. The type goes after the name; AAAA records hold IPv6 addresses.
+  - id: d
+    text: '`dig +short AAAA`'
+    explanation: This asks for the A record of a host named `AAAA`; the name `bridge.starfleet.lab` is missing.
+  correct_option: c
+  explanation: Put the record type after the name; `AAAA` asks for IPv6 addresses.
+- id: ats157-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell the local resolver from a direct query.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: What does `@10.53.0.53` change in `dig @10.53.0.53 bridge.starfleet.lab`?
+  options:
+  - id: a
+    text: '`dig` sends the answer to `10.53.0.53`.'
+    explanation: The answer comes back to `dig`; the address names the server to ask.
+  - id: b
+    text: '`dig` adds `10.53.0.53` to `/etc/hosts`.'
+    explanation: '`dig` never changes files.'
+  - id: c
+    text: '`dig` asks for the record of type `10.53.0.53`.'
+    explanation: The `@` marks a server, not a type.
+  - id: d
+    text: '`dig` sends the query straight to the server `10.53.0.53` instead of the server in `/etc/resolv.conf`.'
+    explanation: Correct. This skips the local resolver and its cache.
+  correct_option: d
+  explanation: '`@<server>` sends the query to one server directly.'
+- id: ats157-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a CNAME answer.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: '`dig +short www.starfleet.lab` prints `bridge.starfleet.lab.` and then `192.168.157.10`. What does the first line show?'
+  options:
+  - id: a
+    text: '`www.starfleet.lab` is an alias (CNAME) for `bridge.starfleet.lab`.'
+    explanation: Correct. The server follows the alias and adds the A record of the target.
+  - id: b
+    text: '`www.starfleet.lab` has two addresses.'
+    explanation: Only the second line is an address.
+  - id: c
+    text: '`bridge.starfleet.lab` is the mail server of `www`.'
+    explanation: Mail servers come from MX records.
+  - id: d
+    text: The name server of the zone is `bridge`.
+    explanation: Name servers come from NS records.
+  correct_option: a
+  explanation: A CNAME record points an alias to its canonical name, whose records the server adds.
+- id: ats157-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read an MX record.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: An answer shows `starfleet.lab. 300 IN MX 10 mail.starfleet.lab.`. What does `10` mean?
+  options:
+  - id: a
+    text: The TTL of the record in minutes.
+    explanation: The TTL is the second column, `300`, in seconds.
+  - id: b
+    text: 'The preference: mail servers try the lowest number first.'
+    explanation: Correct. It orders several MX records of one domain.
+  - id: c
+    text: The port number of the mail server.
+    explanation: MX records hold no port.
+  - id: d
+    text: The number of mail servers of the domain.
+    explanation: Each MX record names one server.
+  correct_option: b
+  explanation: MX records have a preference number and the name of the mail server.
+- id: ats157-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the address of a mail server.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: You need the IPv4 address of the mail server of `starfleet.lab`. Which steps work?
+  options:
+  - id: a
+    text: Ask for the A record of `starfleet.lab` with the type MX.
+    explanation: A query has one type; the MX record has no address.
+  - id: b
+    text: Ask for the MX record of `mail.starfleet.lab`.
+    explanation: The MX record belongs to the domain, not to the mail host.
+  - id: c
+    text: Ask for the MX record of `starfleet.lab`, then ask for the A record of the name it holds.
+    explanation: Correct. MX records hold names, not addresses.
+  - id: d
+    text: Read the TXT record of `starfleet.lab`.
+    explanation: The SPF text mentions `mx`, but it holds no address.
+  correct_option: c
+  explanation: MX, NS and CNAME records hold names, so finding the address takes a second query.
+- id: ats157-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read an SOA record.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: Which field of the SOA record `ns1.starfleet.lab. hostmaster.starfleet.lab. 2026120101 7200 3600 1209600 300` goes up with every change to the zone?
+  options:
+  - id: a
+    text: '`7200`, the refresh time.'
+    explanation: This is how often secondary servers check for changes.
+  - id: b
+    text: '`300`, the time that resolvers may cache a "no such name" answer.'
+    explanation: This number is a time, not a version.
+  - id: c
+    text: '`hostmaster.starfleet.lab.`, the address of the administrator.'
+    explanation: This is an email address with the first dot standing for `@`.
+  - id: d
+    text: '`2026120101`, the serial number.'
+    explanation: Correct. Secondary servers compare it to see whether the zone changed.
+  correct_option: d
+  explanation: The serial number of the SOA record goes up with every change to the zone.

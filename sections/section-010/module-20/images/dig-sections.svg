@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">The sections of a dig answer</title>
+  <desc id="desc">A dig answer has a header with the status and the flags, a question section with the name and type asked, an answer section with the records, an authority section with the name servers of the zone, and a footer with the server that answered and the query time.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="20" width="160" height="50" rx="8"/>
+  <text class="strong" x="100.0" y="50.0" text-anchor="middle">header</text>
+  <rect class="box" x="200" y="20" width="620" height="50" rx="8"/>
+  <text class="code" x="214" y="50.0">status: NOERROR, flags: qr aa rd</text>
+  <rect class="ask" x="20" y="82" width="160" height="50" rx="8"/>
+  <text class="strong" x="100.0" y="112.0" text-anchor="middle">QUESTION</text>
+  <rect class="ask" x="200" y="82" width="620" height="50" rx="8"/>
+  <text class="code" x="214" y="112.0">;bridge.starfleet.lab.  IN  A</text>
+  <rect class="ok" x="20" y="144" width="160" height="50" rx="8"/>
+  <text class="strong" x="100.0" y="174.0" text-anchor="middle">ANSWER</text>
+  <rect class="ok" x="200" y="144" width="620" height="50" rx="8"/>
+  <text class="code" x="214" y="174.0">bridge.starfleet.lab.  300  IN  A  192.168.157.10</text>
+  <rect class="link" x="20" y="206" width="160" height="50" rx="8"/>
+  <text class="strong" x="100.0" y="236.0" text-anchor="middle">AUTHORITY</text>
+  <rect class="link" x="200" y="206" width="620" height="50" rx="8"/>
+  <text class="code" x="214" y="236.0">starfleet.lab.  300  IN  NS  ns1.starfleet.lab.</text>
+  <rect class="box" x="20" y="268" width="160" height="50" rx="8"/>
+  <text class="strong" x="100.0" y="298.0" text-anchor="middle">footer</text>
+  <rect class="box" x="200" y="268" width="620" height="50" rx="8"/>
+  <text class="code" x="214" y="298.0">SERVER: 10.53.0.53#53, Query time</text>
+  <text class="label" x="20" y="345" text-anchor="start">The question repeats what you asked. The answer holds the records. The footer names the server that answered.</text>
+</svg>
