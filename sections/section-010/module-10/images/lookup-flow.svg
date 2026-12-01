@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">One DNS lookup step by step</title>
+  <desc id="desc">A program sends a recursive query to the recursive resolver. The resolver asks the root server, which refers it to the lab server. The lab server refers it to the starfleet.lab server. The starfleet.lab server answers with the A record 192.168.157.30, and the resolver returns the answer to the program and keeps it in its cache.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="150" width="130" height="60" rx="8"/>
+  <text class="strong" x="85.0" y="174.0" text-anchor="middle">program</text>
+  <text class="code" x="85.0" y="196.0" text-anchor="middle">curl, ping</text>
+  <path class="line" d="M152 172 L268 172" marker-end="url(#arrow)"/>
+  <text class="label" x="160" y="162" text-anchor="start">1 recursive query</text>
+  <path class="line" d="M268 192 L152 192" marker-end="url(#arrow)"/>
+  <text class="label" x="170" y="212" text-anchor="start">8 answer</text>
+  <rect class="ok" x="270" y="140" width="170" height="80" rx="8"/>
+  <text class="strong" x="355.0" y="163.0" text-anchor="middle">recursive</text>
+  <text class="strong" x="355.0" y="185.0" text-anchor="middle">resolver</text>
+  <text class="" x="355.0" y="207.0" text-anchor="middle">with a cache</text>
+  <rect class="box" x="620" y="20" width="200" height="56" rx="8"/>
+  <text class="strong" x="720.0" y="42.0" text-anchor="middle">root server</text>
+  <text class="code" x="720.0" y="64.0" text-anchor="middle">a.root-servers.lab</text>
+  <rect class="link" x="620" y="152" width="200" height="56" rx="8"/>
+  <text class="strong" x="720.0" y="174.0" text-anchor="middle">lab. server</text>
+  <text class="code" x="720.0" y="196.0" text-anchor="middle">ns1.nic.lab</text>
+  <rect class="ok" x="620" y="284" width="200" height="56" rx="8"/>
+  <text class="strong" x="720.0" y="306.0" text-anchor="middle">starfleet.lab. server</text>
+  <text class="code" x="720.0" y="328.0" text-anchor="middle">ns1.starfleet.lab</text>
+  <path class="line" d="M442 150 L618 40" marker-end="url(#arrow)"/>
+  <path class="line" stroke-dasharray="6 4" d="M618 62 L442 162" marker-end="url(#arrow)"/>
+  <text class="label" x="470" y="70" text-anchor="start">2 query</text>
+  <text class="label" x="470" y="128" text-anchor="start">3 referral: lab.</text>
+  <path class="line" d="M442 175 L618 172" marker-end="url(#arrow)"/>
+  <path class="line" stroke-dasharray="6 4" d="M618 192 L442 190" marker-end="url(#arrow)"/>
+  <text class="label" x="470" y="166" text-anchor="start">4 query</text>
+  <text class="label" x="470" y="212" text-anchor="start">5 referral</text>
+  <path class="line" d="M442 200 L618 300" marker-end="url(#arrow)"/>
+  <path class="line" stroke-dasharray="6 4" d="M618 322 L442 212" marker-end="url(#arrow)"/>
+  <text class="label" x="430" y="262" text-anchor="start">6 query</text>
+  <text class="label" x="520" y="330" text-anchor="start">7 answer: A 192.168.157.30</text>
+  <text class="label" x="20" y="380" text-anchor="start">Solid arrows are queries, dashed arrows are answers. The resolver caches each answer for its TTL.</text>
+</svg>

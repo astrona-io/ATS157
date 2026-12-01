@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats157-010-03
+course_id: ATS157
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Local Names And The Resolver
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats157-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the lookup order in nsswitch.conf.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: '`/etc/nsswitch.conf` has the line `hosts: files dns`. What does Linux do for a name that is in `/etc/hosts` and also in DNS?'
+  options:
+  - id: a
+    text: It uses the address from `/etc/hosts` and does not ask DNS.
+    explanation: Correct. The first source that knows the name wins.
+  - id: b
+    text: It asks DNS first and uses `/etc/hosts` only when DNS fails.
+    explanation: The order is `files` first, then `dns`.
+  - id: c
+    text: It returns both addresses and picks one at random.
+    explanation: The search stops at the first source with an answer.
+  - id: d
+    text: It refuses the name because it is defined twice.
+    explanation: A name in both places is allowed; the file wins.
+  correct_option: a
+  explanation: '`files dns` means `/etc/hosts` first, then DNS.'
+- id: ats157-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add a name to /etc/hosts.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: Which line in `/etc/hosts` makes `console.starfleet.lab` resolve to `192.168.157.40`?
+  options:
+  - id: a
+    text: '`console.starfleet.lab  192.168.157.40`'
+    explanation: The address must come first on the line.
+  - id: b
+    text: '`192.168.157.40  console.starfleet.lab  console`'
+    explanation: Correct. The address comes first, then one or more names.
+  - id: c
+    text: '`console.starfleet.lab IN A 192.168.157.40`'
+    explanation: This is the form of a DNS zone file, not of `/etc/hosts`.
+  - id: d
+    text: '`nameserver 192.168.157.40`'
+    explanation: This is a line of `/etc/resolv.conf`, which names a DNS server.
+  correct_option: b
+  explanation: Each line of `/etc/hosts` holds an IP address followed by its names.
+- id: ats157-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell getent from dig.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: '`getent hosts relay.starfleet.lab` prints `192.168.157.99`, but `dig +short @10.53.0.53 relay.starfleet.lab` prints `192.168.157.30`. What is the most likely cause?'
+  options:
+  - id: a
+    text: The DNS server holds two A records for `relay`.
+    explanation: Then `dig` would print both addresses.
+  - id: b
+    text: '`getent` only shows IPv6 addresses.'
+    explanation: Both answers are IPv4 addresses.
+  - id: c
+    text: An old line for `relay.starfleet.lab` in `/etc/hosts`.
+    explanation: Correct. `getent` reads the file first; `dig @<server>` asks DNS only.
+  - id: d
+    text: The DNS server is down.
+    explanation: '`dig` got an answer, so the server is up.'
+  correct_option: c
+  explanation: When `getent` and `dig @<server>` disagree, search `/etc/hosts` for the name.
+- id: ats157-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the role of /etc/resolv.conf on Ubuntu.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: On Ubuntu 24.04, `/etc/resolv.conf` holds `nameserver 127.0.0.53`. What is at that address?
+  options:
+  - id: a
+    text: The stub listener of `systemd-resolved`, which forwards each query to a real DNS server.
+    explanation: Correct. Every program asks the stub first.
+  - id: b
+    text: The DNS server of the internet provider.
+    explanation: That server is behind the stub; the stub picks it.
+  - id: c
+    text: A root server of the internet.
+    explanation: Root servers have public addresses, not a loopback address.
+  - id: d
+    text: The file `/etc/hosts`.
+    explanation: A file has no IP address.
+  correct_option: a
+  explanation: '`127.0.0.53` is the local stub of `systemd-resolved`.'
+- id: ats157-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a routing domain.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: '`resolvectl status` shows `DNS Servers: 10.53.0.53` and `DNS Domain: ~lab` in the global block. What does `~lab` do?'
+  options:
+  - id: a
+    text: It adds `.lab` to every short name.
+    explanation: That would be a search domain, written without `~`.
+  - id: b
+    text: It sends names that end in `lab` to the servers of that block.
+    explanation: Correct. The `~` marks a routing domain.
+  - id: c
+    text: It blocks every name that ends in `lab`.
+    explanation: It routes the names; it does not block them.
+  - id: d
+    text: It makes `10.53.0.53` answer for the whole internet.
+    explanation: Only names under `lab` go there.
+  correct_option: b
+  explanation: A routing domain such as `~lab` picks which DNS servers get matching names.
+- id: ats157-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change the DNS server of systemd-resolved.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: You changed `DNS=` in `/etc/systemd/resolved.conf.d/lab-dns.conf`, but `resolvectl dns` still shows the old server. What is missing?
+  options:
+  - id: a
+    text: An edit of `/etc/resolv.conf`.
+    explanation: That file only names the stub and is written by the service.
+  - id: b
+    text: A new line in `/etc/hosts`.
+    explanation: '`/etc/hosts` does not set DNS servers.'
+  - id: c
+    text: A restart with `sudo systemctl restart systemd-resolved`.
+    explanation: Correct. The service reads its settings only when it starts.
+  - id: d
+    text: '`sudo resolvectl flush-caches`.'
+    explanation: This empties the cache but does not read the settings again.
+  correct_option: c
+  explanation: After a change to a drop-in file, restart `systemd-resolved`.
+- id: ats157-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find a resolver that asks the wrong server.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: '`getent hosts scout.starfleet.lab` prints nothing, but `dig +short @10.53.0.53 scout.starfleet.lab` prints an address. Where do you look next?'
+  options:
+  - id: a
+    text: At the zone file on `10.53.0.53`.
+    explanation: The server already answered with the right address.
+  - id: b
+    text: At the default route of the host.
+    explanation: The query to `10.53.0.53` worked, so the network is fine.
+  - id: c
+    text: At the TTL of the record.
+    explanation: A TTL does not stop a lookup from working.
+  - id: d
+    text: At the DNS server that `systemd-resolved` uses, with `resolvectl dns`.
+    explanation: Correct. DNS works, so the fault is in the host's resolver settings.
+  correct_option: d
+  explanation: A name that works with `dig @<server>` but fails with `getent` points to the host's resolver settings or `/etc/hosts`.
+- id: ats157-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read where an answer came from.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: '`resolvectl query console.starfleet.lab` ends with `Data from: synthetic`. Where did the answer come from?'
+  options:
+  - id: a
+    text: From local data such as `/etc/hosts`, not from a DNS server.
+    explanation: Correct. A DNS server answer shows `network`, a cached one `cache`.
+  - id: b
+    text: From a DNS server on the network.
+    explanation: 'That shows `Data from: network`.'
+  - id: c
+    text: From the cache of `systemd-resolved`.
+    explanation: 'That shows `Data from: cache`.'
+  - id: d
+    text: From a root server.
+    explanation: Root servers give referrals, not host addresses.
+  correct_option: a
+  explanation: '`synthetic` answers come from local data such as `/etc/hosts`.'

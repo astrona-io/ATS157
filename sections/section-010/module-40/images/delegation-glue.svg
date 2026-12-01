@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Delegation and glue</title>
+  <desc id="desc">The lab zone on ns1.nic.lab holds an NS record that delegates starfleet.lab to ns1.starfleet.lab, and a glue A record with its address 10.53.0.3. The starfleet.lab zone on ns1.starfleet.lab holds the authoritative records, such as relay with 192.168.157.30.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="link" x="20" y="30" width="380" height="150" rx="8"/>
+  <text class="strong" x="210.0" y="77.0" text-anchor="middle">zone lab. on ns1.nic.lab</text>
+  <text class="code" x="210.0" y="99.0" text-anchor="middle">starfleet  NS  ns1.starfleet.lab.</text>
+  <text class="code" x="210.0" y="121.0" text-anchor="middle">ns1.starfleet  A  10.53.0.3</text>
+  <text class="label" x="210.0" y="143.0" text-anchor="middle">NS record: delegation  A record: glue</text>
+  <path class="line" d="M402 105 L438 105" marker-end="url(#arrow)"/>
+  <rect class="ok" x="440" y="30" width="380" height="150" rx="8"/>
+  <text class="strong" x="630.0" y="77.0" text-anchor="middle">zone starfleet.lab. on ns1.starfleet.lab</text>
+  <text class="code" x="630.0" y="99.0" text-anchor="middle">ns1  A  10.53.0.3</text>
+  <text class="code" x="630.0" y="121.0" text-anchor="middle">relay  A  192.168.157.30</text>
+  <text class="label" x="630.0" y="143.0" text-anchor="middle">authoritative records</text>
+  <text class="label" x="20" y="220" text-anchor="start">The name server ns1.starfleet.lab lives inside the zone it serves. Without the glue A record in the parent,</text>
+  <text class="label" x="20" y="242" text-anchor="start">a resolver could not find its address without first asking the server itself.</text>
+</svg>

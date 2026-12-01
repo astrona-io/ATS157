@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Common DNS record types</title>
+  <desc id="desc">A record: name to IPv4 address. AAAA record: name to IPv6 address. CNAME record: an alias that points to another name. MX record: the mail server of a domain. TXT record: free text. NS record: the name server of a zone. SOA record: the settings of a zone. Each row shows an example from the starfleet.lab zone.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ok" x="20" y="20" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="45.0" text-anchor="middle">A</text>
+  <rect class="ok" x="120" y="20" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="45.0">bridge  A  192.168.157.10</text>
+  <text class="" x="570" y="46" text-anchor="start">name to IPv4 address</text>
+  <rect class="ok" x="20" y="70" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="95.0" text-anchor="middle">AAAA</text>
+  <rect class="ok" x="120" y="70" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="95.0">bridge  AAAA  2001:db8:157::10</text>
+  <text class="" x="570" y="96" text-anchor="start">name to IPv6 address</text>
+  <rect class="ask" x="20" y="120" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="145.0" text-anchor="middle">CNAME</text>
+  <rect class="ask" x="120" y="120" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="145.0">www  CNAME  bridge.starfleet.lab.</text>
+  <text class="" x="570" y="146" text-anchor="start">alias to another name</text>
+  <rect class="ask" x="20" y="170" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="195.0" text-anchor="middle">MX</text>
+  <rect class="ask" x="120" y="170" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="195.0">starfleet.lab.  MX  10 mail.starfleet.lab.</text>
+  <text class="" x="570" y="196" text-anchor="start">mail server of a domain</text>
+  <rect class="ask" x="20" y="220" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="245.0" text-anchor="middle">TXT</text>
+  <rect class="ask" x="120" y="220" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="245.0">starfleet.lab.  TXT  "v=spf1 mx -all"</text>
+  <text class="" x="570" y="246" text-anchor="start">free text</text>
+  <rect class="link" x="20" y="270" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="295.0" text-anchor="middle">NS</text>
+  <rect class="link" x="120" y="270" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="295.0">starfleet.lab.  NS  ns1.starfleet.lab.</text>
+  <text class="" x="570" y="296" text-anchor="start">name server of a zone</text>
+  <rect class="link" x="20" y="320" width="90" height="40" rx="8"/>
+  <text class="code strong" x="65.0" y="345.0" text-anchor="middle">SOA</text>
+  <rect class="link" x="120" y="320" width="430" height="40" rx="8"/>
+  <text class="code" x="134" y="345.0">starfleet.lab.  SOA  ns1 hostmaster ...</text>
+  <text class="" x="570" y="346" text-anchor="start">settings of a zone</text>
+</svg>

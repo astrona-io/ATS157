@@ -1,0 +1,63 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-157-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with dig and a lab DNS server (CoreDNS). The image
+  # reference below is the only place to change when the course moves to
+  # another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: a-record
+    description: "answers.txt in the workspace has an a= line with the IPv4 address of probe.starfleet.lab"
+    type: file
+    source: vm/validate-a-record.sh
+    points: 1
+  - name: aaaa-record
+    description: "answers.txt in the workspace has an aaaa= line with the IPv6 address of probe.starfleet.lab"
+    type: file
+    source: vm/validate-aaaa-record.sh
+    points: 1
+  - name: cname-target
+    description: "answers.txt in the workspace has a cname= line with the name that console.starfleet.lab is an alias for"
+    type: file
+    source: vm/validate-cname-target.sh
+    points: 1
+  - name: mx-host
+    description: "answers.txt in the workspace has an mx= line with the name of the mail server of starfleet.lab"
+    type: file
+    source: vm/validate-mx-host.sh
+    points: 1

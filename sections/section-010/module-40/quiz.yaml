@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats157-010-04
+course_id: ATS157
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Follow A Lookup Through The Hierarchy
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats157-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise a referral.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: '`dig @10.53.0.1 relay.starfleet.lab` returns `status: NOERROR`, `ANSWER: 0` and an NS record for `lab.` in the authority section. What is this answer?'
+  options:
+  - id: a
+    text: 'An error: the name does not exist.'
+    explanation: A missing name gives `NXDOMAIN`.
+  - id: b
+    text: A referral to the servers of `lab.`.
+    explanation: Correct. The server does not know the name but knows who is responsible for the next zone.
+  - id: c
+    text: An authoritative answer with the address of `relay`.
+    explanation: The answer section is empty and `aa` is missing.
+  - id: d
+    text: A timeout.
+    explanation: The server answered.
+  correct_option: b
+  explanation: A referral has no answer, only NS records of the next zone in the authority section.
+- id: ats157-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain glue records.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: Why does the zone `lab.` hold the record `ns1.starfleet.lab A 10.53.0.3`?
+  options:
+  - id: a
+    text: It is the A record of every host in `starfleet.lab`.
+    explanation: It is only the address of the name server.
+  - id: b
+    text: It moves the zone `starfleet.lab` into `lab.`.
+    explanation: The NS record still delegates the zone; the glue only gives an address.
+  - id: c
+    text: 'It is a glue record: the name server lives inside the zone it serves, so a resolver needs its address from the parent.'
+    explanation: Correct. Without glue, finding the server would need the server itself.
+  - id: d
+    text: It is a CNAME record for `starfleet.lab`.
+    explanation: It is an A record, not an alias.
+  correct_option: c
+  explanation: Glue records give the address of a name server that lives inside the zone it serves.
+- id: ats157-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use +norecurse.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: What does `+norecurse` change in `dig +norecurse @10.53.0.2 relay.starfleet.lab`?
+  options:
+  - id: a
+    text: It clears the `rd` flag, so the query asks the server only for what it knows, as a resolver does.
+    explanation: Correct. The server answers with a record or a referral.
+  - id: b
+    text: It stops `dig` from printing the header.
+    explanation: Output options such as `+noall` control what is printed.
+  - id: c
+    text: It makes the query use TCP.
+    explanation: That is `+tcp`.
+  - id: d
+    text: It asks the server to follow every referral.
+    explanation: That is what recursion would do.
+  correct_option: a
+  explanation: '`+norecurse` sends an iterative query without the recursion desired flag.'
+- id: ats157-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise the end of the walk.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: You walk the hierarchy by hand. How do you know that a server gave the final answer?
+  options:
+  - id: a
+    text: The authority section holds an NS record.
+    explanation: An authoritative answer can also hold the NS record; it does not end the walk alone.
+  - id: b
+    text: The status is `NOERROR`.
+    explanation: A referral also has `NOERROR`.
+  - id: c
+    text: The additional section holds an A record.
+    explanation: That is often glue in a referral.
+  - id: d
+    text: The answer section holds the record, and the flags include `aa`.
+    explanation: Correct. Only an authoritative server sets `aa`.
+  correct_option: d
+  explanation: An authoritative answer has the record in the answer section and the `aa` flag.
+- id: ats157-010-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the server of a trace block.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: A trace block shows `starfleet.lab. 3600 IN NS ns1.starfleet.lab.` followed by `;; Received 125 bytes from 10.53.0.2#53(ns1.nic.lab)`. Which server sent this NS record?
+  options:
+  - id: a
+    text: '`ns1.starfleet.lab`.'
+    explanation: That is the server the record points to, not the sender.
+  - id: b
+    text: '`ns1.nic.lab` on `10.53.0.2`.'
+    explanation: Correct. The `Received` line below the records names their sender.
+  - id: c
+    text: The lab DNS server `10.53.0.53`.
+    explanation: It sent only the first block.
+  - id: d
+    text: The root server.
+    explanation: The root server sent the block with the NS record for `lab.`.
+  correct_option: b
+  explanation: The `Received ... from` line names the server of the records above it.
+- id: ats157-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start a trace in the lab.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: Why do traces on the playground use `dig +trace @10.53.0.53`?
+  options:
+  - id: a
+    text: Because `+trace` does not work without a port number.
+    explanation: '`@10.53.0.53` names a server, not a port.'
+  - id: b
+    text: Because `10.53.0.53` is the server of `starfleet.lab`.
+    explanation: It holds all three zones, but the trace uses it only to find the root.
+  - id: c
+    text: Without it, `dig` starts at the internet root servers, which do not know the zone `lab.`.
+    explanation: Correct. `10.53.0.53` gives the lab root server.
+  - id: d
+    text: Because the trace would change the settings of `systemd-resolved`.
+    explanation: '`dig` never changes settings.'
+  correct_option: c
+  explanation: '`dig +trace @<server>` asks that server for the root servers, then walks down from there.'
+- id: ats157-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find where a lookup ends.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: A trace for `ghost.starfleet.lab` ends with a block from `ns1.starfleet.lab` that holds only the SOA record of `starfleet.lab.`. What does this show?
+  options:
+  - id: a
+    text: The root server is broken.
+    explanation: The root server referred the trace correctly.
+  - id: b
+    text: The zone `lab.` points to the wrong server.
+    explanation: The trace reached `ns1.starfleet.lab`, so the delegation works.
+  - id: c
+    text: The name exists but has a long TTL.
+    explanation: A name that exists returns its record.
+  - id: d
+    text: The delegation works, and the name does not exist in the zone.
+    explanation: Correct. The authoritative server answered with only its SOA record.
+  correct_option: d
+  explanation: A trace that ends with an SOA record from the authoritative server shows a missing name in that zone.
+- id: ats157-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why a trace differs from a normal lookup.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: '`dig +trace` shows a new address for a name, but `dig <name>` still shows the old one. Why?'
+  options:
+  - id: a
+    text: The trace asks each server itself and skips the cache, while the local resolver still holds the old answer until its TTL runs out.
+    explanation: Correct. The cache keeps the old answer for its TTL.
+  - id: b
+    text: '`dig +trace` invents an answer when it finds none.'
+    explanation: The trace prints what the servers sent.
+  - id: c
+    text: '`dig <name>` only reads `/etc/hosts`.'
+    explanation: '`dig` sends a DNS query; it does not read `/etc/hosts`.'
+  - id: d
+    text: The trace asks a different zone.
+    explanation: Both look up the same name in the same zone.
+  correct_option: a
+  explanation: '`dig +trace` skips the cache of the local resolver.'

@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats157-010-01
+course_id: ATS157
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: How DNS Works
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats157-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what name resolution is.
+  source_readings:
+  - sections/section-010/module-10/course-010-names-and-addresses.md
+  prompt: What does name resolution do?
+  options:
+  - id: a
+    text: It turns a host name, such as `bridge.starfleet.lab`, into the IP address that the network uses.
+    explanation: Correct. Packets travel to IP addresses, so the host first finds the address that belongs to a name.
+  - id: b
+    text: It turns an IP address into a MAC address on the local network.
+    explanation: That is the job of ARP, not of name resolution.
+  - id: c
+    text: It encrypts the name of a host before it is sent.
+    explanation: Name resolution looks up an address; it does not encrypt anything.
+  - id: d
+    text: It picks the fastest route to a host.
+    explanation: Routing picks the path. Name resolution only finds the address.
+  correct_option: a
+  explanation: Name resolution turns a name into an IP address, before the program opens a connection.
+- id: ats157-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a domain name from right to left.
+  source_readings:
+  - sections/section-010/module-10/course-010-names-and-addresses.md
+  prompt: In the name `bridge.starfleet.lab`, which label is the top-level domain?
+  options:
+  - id: a
+    text: '`bridge`'
+    explanation: '`bridge` is the most specific label, the host inside the domain.'
+  - id: b
+    text: '`lab`'
+    explanation: Correct. A domain name is read from right to left, so the rightmost label is the top-level domain.
+  - id: c
+    text: '`starfleet`'
+    explanation: '`starfleet.lab` is a domain inside the top-level domain.'
+  - id: d
+    text: '`bridge.starfleet`'
+    explanation: This is not a label; labels are the parts between the dots.
+  correct_option: b
+  explanation: The rightmost label is the top-level domain; the leftmost label is the most specific.
+- id: ats157-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the dot at the end of a fully qualified name.
+  source_readings:
+  - sections/section-010/module-10/course-010-names-and-addresses.md
+  prompt: '`dig` prints `bridge.starfleet.lab.` with a dot at the end. What does that dot mean?'
+  options:
+  - id: a
+    text: It is a typing mistake in the zone file.
+    explanation: The dot is on purpose. It marks the root.
+  - id: b
+    text: It means the name does not exist.
+    explanation: A missing name gives the status `NXDOMAIN`, not a dot.
+  - id: c
+    text: It stands for the root of the DNS tree and marks a fully qualified name.
+    explanation: Correct. With or without the dot, the name is the same host.
+  - id: d
+    text: It marks a name that comes from `/etc/hosts`.
+    explanation: The dot has nothing to do with where the answer came from.
+  correct_option: c
+  explanation: The final dot is the empty label of the root; it marks a fully qualified domain name.
+- id: ats157-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a zone and its authoritative servers.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-dns-hierarchy.md
+  prompt: What is an authoritative server?
+  options:
+  - id: a
+    text: Any DNS server that has a name in its cache.
+    explanation: A cache holds copies of answers; that does not make a server authoritative.
+  - id: b
+    text: The DNS server in `/etc/resolv.conf`.
+    explanation: On Ubuntu, that is the local stub `127.0.0.53`, which holds no zone.
+  - id: c
+    text: The server that a host gets from DHCP.
+    explanation: A DHCP server can name a resolver, but that resolver is usually not authoritative.
+  - id: d
+    text: A DNS server that holds the records of a zone and gives the final answer for its names.
+    explanation: Correct. Its NS records name it as a server of the zone.
+  correct_option: d
+  explanation: An authoritative server holds a zone and answers for its names, often with the `aa` flag.
+- id: ats157-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe delegation between zones.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-dns-hierarchy.md
+  prompt: How does the zone `lab.` hand the names under `starfleet.lab` to another server?
+  options:
+  - id: a
+    text: It holds NS records for `starfleet.lab.` that point to the name servers of that zone.
+    explanation: Correct. This is called delegation.
+  - id: b
+    text: It copies every record of `starfleet.lab` into its own zone.
+    explanation: A parent zone does not store the records of its children.
+  - id: c
+    text: It forwards every query to all servers on the internet.
+    explanation: DNS does not broadcast queries.
+  - id: d
+    text: It writes the names into `/etc/hosts` on every host.
+    explanation: '`/etc/hosts` is a local file on one host; zones never write to it.'
+  correct_option: a
+  explanation: A parent zone delegates a child zone with NS records that point to the child's name servers.
+- id: ats157-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell a recursive query from an iterative query.
+  source_readings:
+  - sections/section-010/module-10/course-030-a-lookup-step-by-step.md
+  prompt: A program asks its resolver to find the final answer for a name, however many steps it takes. What kind of query is this?
+  options:
+  - id: a
+    text: An iterative query.
+    explanation: An iterative query asks "tell me what you know"; the answer can be a referral.
+  - id: b
+    text: A recursive query.
+    explanation: Correct. The recursive resolver does the work and asks other servers.
+  - id: c
+    text: A zone transfer.
+    explanation: A zone transfer copies a whole zone between servers.
+  - id: d
+    text: A reverse query.
+    explanation: A reverse lookup turns an address into a name; it is still one kind of question, not a way of asking.
+  correct_option: b
+  explanation: Programs send recursive queries; recursive resolvers then send iterative queries to authoritative servers.
+- id: ats157-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain a referral.
+  source_readings:
+  - sections/section-010/module-10/course-030-a-lookup-step-by-step.md
+  prompt: A recursive resolver asks a root server for `relay.starfleet.lab`. What does the root server send back?
+  options:
+  - id: a
+    text: The A record of `relay.starfleet.lab`.
+    explanation: The root zone does not hold host records of other zones.
+  - id: b
+    text: An error, because root servers only answer for `.com`.
+    explanation: Root servers answer for every top-level domain.
+  - id: c
+    text: 'A referral: the NS records of the servers of `lab.`, without the address of `relay`.'
+    explanation: Correct. The resolver then asks a server of `lab.`.
+  - id: d
+    text: A copy of the whole zone `starfleet.lab`.
+    explanation: Root servers never hold the records of `starfleet.lab`.
+  correct_option: c
+  explanation: Each server that does not hold the name refers the resolver one level down the tree.
+- id: ats157-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the TTL of a cached answer.
+  source_readings:
+  - sections/section-010/module-10/course-030-a-lookup-step-by-step.md
+  prompt: '`dig +noall +answer relay.starfleet.lab` prints a TTL of 300, and a few seconds later 292. What does this show?'
+  options:
+  - id: a
+    text: The record changed on the server between the two queries.
+    explanation: The address stayed the same; only the cache time went down.
+  - id: b
+    text: The DNS server is too slow and lost eight seconds.
+    explanation: The TTL is not a time measurement of the query.
+  - id: c
+    text: The name will stop existing after 292 queries.
+    explanation: The TTL counts seconds, not queries.
+  - id: d
+    text: The local resolver answered the second query from its cache and counts down the seconds that are left.
+    explanation: Correct. The authoritative server always shows the full TTL.
+  correct_option: d
+  explanation: A TTL that goes down shows a cached answer; when it reaches zero, the resolver asks again.

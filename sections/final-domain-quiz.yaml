@@ -1,0 +1,453 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats157-final
+course_id: ATS157
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats157-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what name resolution is.
+  source_readings:
+  - sections/section-010/module-10/course-010-names-and-addresses.md
+  prompt: Why does a host resolve `bridge.starfleet.lab` before it opens a connection?
+  options:
+  - id: a
+    text: Packets need an IP address, so the host first finds the address that belongs to the name.
+    explanation: Correct. Names are for people; the network uses addresses.
+  - id: b
+    text: To encrypt the connection.
+    explanation: Name resolution does not encrypt anything.
+  - id: c
+    text: To find the MAC address of the router.
+    explanation: That is the job of ARP.
+  - id: d
+    text: To check that the server runs a web server.
+    explanation: A DNS answer says nothing about the services on a host.
+  correct_option: a
+  explanation: Name resolution turns a name into the IP address that packets need.
+- id: ats157-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a domain name from right to left.
+  source_readings:
+  - sections/section-010/module-10/course-010-names-and-addresses.md
+  prompt: Which zone is the parent of `starfleet.lab.`?
+  options:
+  - id: a
+    text: '`starfleet.`'
+    explanation: The labels are read from the right; `starfleet` sits under `lab`.
+  - id: b
+    text: '`lab.`'
+    explanation: Correct. Removing the leftmost label gives the parent zone.
+  - id: c
+    text: '`bridge.starfleet.lab.`'
+    explanation: That is a name inside `starfleet.lab.`, a child, not the parent.
+  - id: d
+    text: There is none; `starfleet.lab.` is a root zone.
+    explanation: There is only one root, `.`.
+  correct_option: b
+  explanation: The parent of a zone is the name without its leftmost label.
+- id: ats157-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the DNS hierarchy.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-dns-hierarchy.md
+  prompt: Which server sits at the top of the DNS tree?
+  options:
+  - id: a
+    text: The DNS server of the internet provider.
+    explanation: That is a recursive resolver, not the top of the tree.
+  - id: b
+    text: The stub `127.0.0.53`.
+    explanation: The stub only forwards queries.
+  - id: c
+    text: A root server, which knows the servers of every top-level domain.
+    explanation: Correct. Every walk down the tree starts at the root.
+  - id: d
+    text: The server of `.com`.
+    explanation: '`.com` is one top-level domain under the root.'
+  correct_option: c
+  explanation: The root servers sit at the top and refer resolvers to the top-level domain servers.
+- id: ats157-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell a recursive query from an iterative query.
+  source_readings:
+  - sections/section-010/module-10/course-030-a-lookup-step-by-step.md
+  prompt: Which kind of query does a recursive resolver send to a root server?
+  options:
+  - id: a
+    text: 'An iterative query: it asks for what the root server knows and accepts a referral.'
+    explanation: Correct. The root server never looks up the full name for anyone.
+  - id: b
+    text: 'A recursive query: the root server must find the final answer.'
+    explanation: Root servers do not do recursive lookups.
+  - id: c
+    text: A zone transfer of the root zone.
+    explanation: A lookup does not copy zones.
+  - id: d
+    text: A reverse lookup.
+    explanation: A reverse lookup turns an address into a name.
+  correct_option: a
+  explanation: Recursive resolvers send iterative queries and follow the referrals themselves.
+- id: ats157-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain caching and the TTL.
+  source_readings:
+  - sections/section-010/module-10/course-030-a-lookup-step-by-step.md
+  prompt: A record has a TTL of 300. What does that allow a resolver to do?
+  options:
+  - id: a
+    text: Ask for the record at most 300 times.
+    explanation: The TTL counts seconds.
+  - id: b
+    text: Wait 300 milliseconds for the answer.
+    explanation: The TTL is not a timeout.
+  - id: c
+    text: Forward the record to 300 other resolvers.
+    explanation: Resolvers do not forward cached answers to each other.
+  - id: d
+    text: Keep the answer in its cache for up to 300 seconds before it asks again.
+    explanation: Correct. A change to the record can take that long to reach every client.
+  correct_option: d
+  explanation: The TTL is the number of seconds a resolver may cache a record.
+- id: ats157-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the status of a dig answer.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: '`dig` prints `status: NOERROR` and `ANSWER: 0` for `starfleet.lab AAAA`. What does this mean?'
+  options:
+  - id: a
+    text: The name exists, but it has no AAAA record.
+    explanation: Correct. A missing name would show `NXDOMAIN`.
+  - id: b
+    text: The name does not exist.
+    explanation: That is `NXDOMAIN`.
+  - id: c
+    text: The server refused the query.
+    explanation: That is `REFUSED`.
+  - id: d
+    text: The answer is still on its way.
+    explanation: '`dig` prints the answer only after it arrived.'
+  correct_option: a
+  explanation: '`NOERROR` with an empty answer means the name exists without records of that type.'
+- id: ats157-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use dig +short.
+  source_readings:
+  - sections/section-010/module-20/course-010-reading-dig-output.md
+  prompt: What does `+short` change in `dig +short bridge.starfleet.lab`?
+  options:
+  - id: a
+    text: '`dig` uses a shorter timeout.'
+    explanation: That is `+time=`.
+  - id: b
+    text: '`dig` prints only the data of the answer records, such as the address.'
+    explanation: Correct. The header, flags and sections are left out.
+  - id: c
+    text: '`dig` asks only for IPv4.'
+    explanation: Without a type, `dig` always asks for an A record; `+short` only changes the output.
+  - id: d
+    text: '`dig` reads the answer from `/etc/hosts`.'
+    explanation: '`dig` never reads `/etc/hosts`.'
+  correct_option: b
+  explanation: '`+short` prints only the answer data.'
+- id: ats157-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the record type for a job.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: Which record type names the mail server of a domain?
+  options:
+  - id: a
+    text: TXT
+    explanation: TXT records hold free text, such as SPF rules.
+  - id: b
+    text: NS
+    explanation: NS records name DNS servers.
+  - id: c
+    text: MX
+    explanation: Correct. Each MX record has a preference and the name of a mail server.
+  - id: d
+    text: CNAME
+    explanation: A CNAME record makes a name an alias.
+  correct_option: c
+  explanation: MX records name the mail servers of a domain.
+- id: ats157-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read an NS record.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: What does `dig +short starfleet.lab NS` return?
+  options:
+  - id: a
+    text: The IP address of `starfleet.lab`.
+    explanation: That comes from an A record.
+  - id: b
+    text: The serial number of the zone.
+    explanation: That is in the SOA record.
+  - id: c
+    text: The mail servers of the domain.
+    explanation: Those come from MX records.
+  - id: d
+    text: The names of the DNS servers that answer for the zone `starfleet.lab`.
+    explanation: Correct. NS records hold names, not addresses.
+  correct_option: d
+  explanation: NS records name the authoritative servers of a zone.
+- id: ats157-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the CNAME rule.
+  source_readings:
+  - sections/section-010/module-20/course-020-cname-mx-txt-and-ns-records.md
+  prompt: Why can `www.starfleet.lab` not have a CNAME record and its own A record at the same time?
+  options:
+  - id: a
+    text: A name with a CNAME record may hold no other records.
+    explanation: Correct. The alias points to its canonical name for every type.
+  - id: b
+    text: A records only work for the zone apex.
+    explanation: Any name can have an A record.
+  - id: c
+    text: CNAME records only work for mail.
+    explanation: They work for any name except the zone apex.
+  - id: d
+    text: '`dig` cannot print two records.'
+    explanation: '`dig` prints many records.'
+  correct_option: a
+  explanation: A CNAME record must be the only record of its name.
+- id: ats157-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the lookup order in nsswitch.conf.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: Which file sets the order in which Linux asks `/etc/hosts` and DNS?
+  options:
+  - id: a
+    text: '`/etc/resolv.conf`'
+    explanation: This file names the DNS server, not the order.
+  - id: b
+    text: '`/etc/nsswitch.conf`'
+    explanation: Correct. Its `hosts:` line lists the sources in order.
+  - id: c
+    text: '`/etc/hostname`'
+    explanation: This file holds the name of the host itself.
+  - id: d
+    text: '`/etc/systemd/resolved.conf`'
+    explanation: This file sets up `systemd-resolved`, not the order of sources.
+  correct_option: b
+  explanation: The `hosts:` line of `/etc/nsswitch.conf` sets the lookup order.
+- id: ats157-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use getent to test a lookup.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: Why test a name with `getent hosts` instead of `dig`?
+  options:
+  - id: a
+    text: '`getent` asks the root servers directly.'
+    explanation: '`getent` uses the system resolver.'
+  - id: b
+    text: '`getent` shows the TTL of each record.'
+    explanation: It prints only the address and the names.
+  - id: c
+    text: '`getent` follows the same order as programs, `/etc/hosts` and then DNS; `dig` asks DNS only.'
+    explanation: Correct. It shows what a program on this host would get.
+  - id: d
+    text: '`dig` does not work on Ubuntu.'
+    explanation: '`dig` works; it just skips `/etc/hosts`.'
+  correct_option: c
+  explanation: '`getent hosts` resolves a name the same way programs on the host do.'
+- id: ats157-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a stale /etc/hosts entry.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-hosts-file.md
+  prompt: A host reaches an old address for `relay.starfleet.lab` though DNS has the new one, and `/etc/hosts` has a line for `relay`. What fixes it?
+  options:
+  - id: a
+    text: Delete the `relay` line from `/etc/hosts`.
+    explanation: Correct. The file wins over DNS, so the old line hides the new address.
+  - id: b
+    text: Flush the cache of `systemd-resolved`.
+    explanation: Programs still read the file first.
+  - id: c
+    text: Raise the TTL of the record.
+    explanation: A longer TTL keeps old answers longer.
+  - id: d
+    text: Restart the DNS server.
+    explanation: The DNS server already has the new address.
+  correct_option: a
+  explanation: A line in `/etc/hosts` overrides DNS until you remove it.
+- id: ats157-final-q14
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the role of /etc/resolv.conf on Ubuntu.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: On Ubuntu 24.04, which command shows the real DNS servers that `systemd-resolved` uses?
+  options:
+  - id: a
+    text: '`cat /etc/resolv.conf`'
+    explanation: It only shows the stub `127.0.0.53`.
+  - id: b
+    text: '`cat /etc/hosts`'
+    explanation: This file holds names, not DNS servers.
+  - id: c
+    text: '`dig +trace`'
+    explanation: A trace follows the hierarchy; it does not show the local settings.
+  - id: d
+    text: '`resolvectl status`'
+    explanation: Correct. It shows the servers and domains of each link and the global settings.
+  correct_option: d
+  explanation: '`resolvectl status` shows the DNS servers behind the stub.'
+- id: ats157-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Repair a resolver that asks the wrong server.
+  source_readings:
+  - sections/section-010/module-30/course-020-the-system-resolver.md
+  prompt: The drop-in file of `systemd-resolved` names `10.53.0.1` as its DNS server, but the names live on `10.53.0.53`. What are the two steps of the fix?
+  options:
+  - id: a
+    text: Add `nameserver 10.53.0.53` to `/etc/resolv.conf`, then reboot.
+    explanation: The service writes that file; edits there get lost.
+  - id: b
+    text: Change `DNS=` to `10.53.0.53` in the drop-in file, then restart `systemd-resolved`.
+    explanation: Correct. The service reads its settings when it starts.
+  - id: c
+    text: Add every name to `/etc/hosts`.
+    explanation: That hides the fault instead of fixing it.
+  - id: d
+    text: Run `resolvectl flush-caches` twice.
+    explanation: Flushing does not change the server.
+  correct_option: b
+  explanation: Fix the setting in the drop-in file and restart the service.
+- id: ats157-final-q16
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain delegation.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: Which records in the zone `lab.` delegate `starfleet.lab.` to its own server?
+  options:
+  - id: a
+    text: An MX record for `starfleet.lab.`
+    explanation: MX records name mail servers.
+  - id: b
+    text: A CNAME record from `starfleet.lab.` to `lab.`
+    explanation: An alias does not delegate a zone.
+  - id: c
+    text: NS records for `starfleet.lab.`, plus a glue A record for its server.
+    explanation: Correct. The NS records name the server; the glue gives its address.
+  - id: d
+    text: A TXT record that names the server.
+    explanation: TXT records hold free text.
+  correct_option: c
+  explanation: A parent zone delegates a child with NS records and, where needed, glue records.
+- id: ats157-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain glue records.
+  source_readings:
+  - sections/section-010/module-40/course-010-delegation-and-glue.md
+  prompt: When is a glue record needed?
+  options:
+  - id: a
+    text: For every A record of a zone.
+    explanation: Glue is only for name servers.
+  - id: b
+    text: When a zone has more than one MX record.
+    explanation: Mail servers have nothing to do with glue.
+  - id: c
+    text: When the TTL is longer than one hour.
+    explanation: Glue has nothing to do with the TTL.
+  - id: d
+    text: When the name server lives inside the zone it serves, such as `ns1.starfleet.lab` for `starfleet.lab.`
+    explanation: Correct. Otherwise a resolver would need that server to find that server.
+  correct_option: d
+  explanation: Glue gives the address of a name server that lives inside its own zone.
+- id: ats157-final-q18
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a trace.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: What does `dig +trace` do?
+  options:
+  - id: a
+    text: It shows the route that packets take to the DNS server.
+    explanation: That is `traceroute` or `tracepath`.
+  - id: b
+    text: It logs every query that the local resolver sends.
+    explanation: '`dig` does not log the resolver.'
+  - id: c
+    text: It asks the local resolver and prints the TTL.
+    explanation: That is a normal `dig` query.
+  - id: d
+    text: It starts at the root servers and follows every referral itself, printing one block per server.
+    explanation: Correct. It skips the local resolver and its cache.
+  correct_option: d
+  explanation: '`dig +trace` walks the hierarchy from the root, one server at a time.'
+- id: ats157-final-q19
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the server of a trace block.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: In a trace, a block ends with `;; Received 127 bytes from 10.53.0.3#53(ns1.starfleet.lab)`. What does `10.53.0.3` show?
+  options:
+  - id: a
+    text: The address in the answer.
+    explanation: The answer is in the records above the line.
+  - id: b
+    text: The address of the server that sent the records above that line.
+    explanation: Correct. The name in brackets is that same server.
+  - id: c
+    text: The address of the next server to ask.
+    explanation: The next server is named by the NS records.
+  - id: d
+    text: The address of the local stub.
+    explanation: The stub is `127.0.0.53` and a trace skips it.
+  correct_option: b
+  explanation: The `Received` line names the sender of the block above it.
+- id: ats157-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find a broken step in the hierarchy.
+  source_readings:
+  - sections/section-010/module-40/course-020-tracing-a-lookup-with-dig.md
+  prompt: A trace stops after the block from the root server with a timeout while asking the server of `lab.`. Where is the fault?
+  options:
+  - id: a
+    text: In `/etc/hosts`.
+    explanation: A trace never reads `/etc/hosts`.
+  - id: b
+    text: At the server of `starfleet.lab.`
+    explanation: The trace never reached it.
+  - id: c
+    text: At the server of `lab.` or the address that the root zone gives for it.
+    explanation: Correct. The root server answered, so the walk broke at the next step.
+  - id: d
+    text: In the cache of `systemd-resolved`.
+    explanation: A trace skips the local cache.
+  correct_option: c
+  explanation: The last block that arrived shows how far the walk got; the fault is at the next server.
