@@ -82,7 +82,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: dns-records
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Query a DNS server with dig and report the A, AAAA, CNAME and MX records of a zone.
     tags:
@@ -124,7 +124,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: name-resolution
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Add a name to /etc/hosts, point systemd-resolved at the right DNS server and remove a stale
       hosts entry.
@@ -172,7 +172,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: dns-hierarchy
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Follow a lookup from the root with dig +trace and report the name server of each zone and
       the final answer.
